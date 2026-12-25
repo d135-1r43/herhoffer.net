@@ -60,3 +60,12 @@ jobs:
 
       - name: Image digest
         run: echo "Image pushed with digest ${{ steps.meta.outputs.digest }}"
+
+      # Coolify pulls the new image and restarts the site. 200 = deployment accepted.
+      - name: Trigger Coolify deployment
+        env:
+          WEBHOOK_URL: ${{ secrets.COOLIFY_WEBHOOK_URL }}
+          TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+        run: |
+          curl --fail-with-body -sS -X POST --max-time 60 --retry 3 --retry-delay 15 \
+            -H "Authorization: Bearer ${TOKEN}" "$WEBHOOK_URL"

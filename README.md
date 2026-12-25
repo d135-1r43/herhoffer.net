@@ -71,15 +71,10 @@ The site automatically adapts to your system's dark/light mode preference:
 
 ## Deployment
 
-### Docker (Recommended)
+### Docker and Coolify
 
-The site includes a Docker setup for easy deployment:
-
-- **Docker Image**: Automatically built and pushed to GitHub Container Registry
-- **Portainer Ready**: Includes `docker-compose.yml` for Portainer stacks
-- **nginx-proxy-manager**: Pre-configured for external network integration
-
-See [DEPLOYMENT.md](DEPLOYMENT.md) for detailed Docker deployment instructions.
+A push to `master` that changes the site builds the Docker image, publishes it to GitHub Container
+Registry and deploys it through Coolify. See [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ### Static Hosting
 
